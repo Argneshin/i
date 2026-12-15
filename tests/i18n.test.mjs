@@ -11,7 +11,7 @@ const home = read("src/home.html");
 
 // Keys filled from site.config.js by the Worker (SITE.text) are not in the
 // client literal, but they are still required to exist in both languages.
-const FROM_CONFIG = new Set(["donateTitle", "donateButton", "donateCrypto", "goalDefault", "toman"]);
+const FROM_CONFIG = new Set([]);
 
 function dictKeys(src, start, end) {
   const from = src.indexOf(start);

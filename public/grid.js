@@ -8,14 +8,14 @@
   var INFLUENCE_RADIUS = 230;
   var MAX_WARP = 20;
   var LERP_SPEED = 0.08;
-  var LINE_BASE = { r:47, g:120, b:92, a:0.10 };
+  var LINE_BASE = { r:249, g:140, b:66, a:0.11 };
   var NODE_BASE_RADIUS = 1.5;
   var NODE_ACTIVE_RADIUS = 3;
   var theme = {
-    lineActive: { r:79, g:191, b:146, a:0.8 },
-    nodeActive: { r:63, g:158, b:120, a:1 },
-    glow: '79,191,146',
-    ripple: '63,158,120'
+    lineActive: { r:249, g:115, b:22, a:0.8 },
+    nodeActive: { r:255, g:140, b:66, a:1 },
+    glow: '249,115,22',
+    ripple: '255,140,66'
   };
 
   var mouse = { x:-9999, y:-9999 };
@@ -24,8 +24,8 @@
   var w = 0, h = 0, raf = null;
 
   // packets: dots that run along the grid lines from the logo to the hovered card
-  var pkt = { el: null, rgb: '79,191,146', on: false, list: [], spawnT: 0, idle: false, idleT: 0 };
-  var IDLE_COLORS = ['79,191,146', '122,196,160', '150,214,186', '96,180,150', '111,181,152', '63,158,120'];
+  var pkt = { el: null, rgb: '249,115,22', on: false, list: [], spawnT: 0, idle: false, idleT: 0 };
+  var IDLE_COLORS = ['249,115,22', '255,140,66', '238,90,36', '253,186,116', '94,234,212', '125,211,252'];
   var G = { cols: 2, rows: 2, cw: 52, ch: 52 };
   var lastNow = 0;
   function nodeAt(cx, cy){
@@ -212,7 +212,7 @@
           }
           ctx.beginPath();
           ctx.arc(px, py, Math.max(1, tk === 0 ? 4.2 : 3.2 - tk * 0.35), 0, Math.PI*2);
-          ctx.fillStyle = tk === 0 ? 'rgba(18,59,44,0.9)' : 'rgba(' + pk.rgb + ',' + ((1 - tk / 7) * 0.8).toFixed(3) + ')';
+          ctx.fillStyle = tk === 0 ? 'rgba(124,45,18,0.9)' : 'rgba(' + pk.rgb + ',' + ((1 - tk / 7) * 0.8).toFixed(3) + ')';
           ctx.fill();
         }
       }

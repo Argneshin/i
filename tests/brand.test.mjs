@@ -15,7 +15,6 @@ const backup = read("src/backup.js");
 const wrangler = read("wrangler.jsonc");
 const readme = read("README.md");
 const readmeFa = read("README.fa.md");
-const daramet = read("src/daramet.js");
 
 const SIG = "· 𝐍𝐨 𝐌𝐚𝐠𝐢𝐜, 𝐍𝐨 𝐓𝐫𝐢𝐜𝐤𝐬, 𝐉𝐮𝐬𝐭 𝐃𝐞𝐯𝐏𝐚𝐫𝐬𝐢 & 𝐂𝐨𝐟𝐟𝐞𝐞";
 const COPY = "𝐂𝐨𝐩𝐲𝐫𝐢𝐠𝐡𝐭 © 𝐀𝐫𝐠𝐧𝐞𝐬𝐡𝐢𝐧";
@@ -50,12 +49,13 @@ test("Telegram identity is @Dev_Parsi everywhere it is linked", () => {
   assert.match(config, /https:\/\/t\.me\/Dev_Parsi/);
 });
 
-test("the source repository is Argneshin/dev in config and docs", () => {
-  assert.match(config, /repo:\s*"https:\/\/github\.com\/Argneshin\/dev"/);
-  for (const [name, src] of [["README.md", readme], ["README.fa.md", readmeFa]]) {
-    assert.ok(!src.includes("Argneshin/arshia"), name + " still points at the old repository");
-    assert.ok(src.includes("Argneshin/dev"), name + " must point at Argneshin/dev");
-    assert.ok(!/cd arshia\b/.test(src), name + " must not tell people to cd into the old folder");
+test("the source repository and any email address are not published", () => {
+  // The site must not show the source repository or an email address.
+  assert.ok(!/repo:\s*"https?:\/\//.test(config), "site.config.js must not enable seo.repo");
+  assert.ok(!/email:\s*"mailto:/.test(config), "site.config.js must not enable seo.email");
+  for (const [name, src] of [["config", config], ["home.html", home], ["404.html", notFound], ["app.js", app], ["README.md", readme], ["README.fa.md", readmeFa]]) {
+    assert.ok(!/github\.com\/Argneshin\/i/i.test(src), name + " must not publish the source repository URL");
+    assert.ok(!/github\.com\/Argneshin\/dev/i.test(src), name + " still points at the old repository");
   }
 });
 
@@ -69,19 +69,10 @@ test("visible surfaces no longer show the legacy product name", () => {
   assert.ok(worker.includes(':aslicode-webhook"'), "webhook signing salt must not change (existing integrations)");
 });
 
-test("the Daramet card cannot echo a stale account name from the embed", () => {
-  // The embed response still carries the previous display name for a renamed
-  // account; the configured username must win for both the label and the link.
-  assert.ok(daramet.includes("displayname: o.user ||"), "configured user must win over the embed display name");
-  assert.ok(daramet.includes("username: o.user ||"), "the public username must come from config");
-  assert.ok(worker.includes("link: DM_LINK ||"), "the Daramet link must be the configured profile");
-});
-
 test("production identifiers that hold state are preserved", () => {
   assert.match(backup, /BACKUP_APP = "aslicode"/, "backup app id is a file-format contract; do not rename it");
-  // The Worker name must match the Worker that actually owns the custom domains
-  // (`dev`). The old `aslicode` script no longer exists, so deploying under that
-  // name would create a second Worker and leave the live site on the old build.
-  assert.match(wrangler, /"name":\s*"dev"/, "the Worker name must stay the one that owns the custom domains");
+  // The Worker name must match the Worker that owns the custom domains
+  // (`i`), so a deploy updates the live site instead of creating a second Worker.
+  assert.match(wrangler, /"name":\s*"i"/, "the Worker name must stay the one that owns the custom domains");
   assert.match(wrangler, /"binding":\s*"STATS_KV"/, "the KV binding is referenced by the worker and must stay");
 });

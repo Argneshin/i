@@ -15,7 +15,7 @@ if (!cfg.languages?.includes(cfg.defaultLang)) problems.push("defaultLang must b
 for (const [k, v] of Object.entries(cfg.social || {})) {
   if (v && !/^[\w.-]+$/.test(v)) problems.push(`social.${k}: write only the username, without @ or https:// (now: ${v})`);
 }
-const ids = new Set(["telegram", "youtube", "instagram", "github", "donate", "crypto", "project", "video", "post", "stats", "overlay"]);
+const ids = new Set(["telegram", "youtube", "instagram", "github", "project", "video", "post", "stats", "overlay"]);
 for (const l of cfg.links || []) {
   if (!/^[a-z0-9-]{1,30}$/.test(l.id || "")) problems.push(`links: id "${l.id}" may only have a-z, 0-9 and -`);
   else if (ids.has(l.id)) problems.push(`links: id "${l.id}" is used twice or reserved`);

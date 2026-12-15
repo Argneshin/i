@@ -181,7 +181,6 @@
     .pod.p1 .pa { font-size: 1.4rem; }
   }
 
-  .off-cryptoButton .cr, .off-donateButton .pfoot{ display:none; }
 </style>
 </head>
 <body class="{{off}}">
@@ -212,7 +211,6 @@
       <i class="cpulse"></i><span class="lbl" id="lastLbl">آخرین حمایت:</span><b class="who"></b><span class="amt"></span>
     </div>
     <div class="dwaiting" id="dwaiting" hidden></div>
-    <div class="pfoot"><span id="pfootTxt">حمایت:</span><b>{{host}}/donate</b><span class="cr">· <b class="c">{{host}}/crypto ⚡</b></span></div>
   </section>
 
   <section class="links" id="links" data-part="links">
@@ -251,7 +249,7 @@
   var HOLD = Math.max(3, parseInt(Q.get('hold'), 10) || 8) * 1000;
   var HOST = {{hostJson}}, DATA = {{data}};
   var QRS = DATA.qrs;
-  if (!DATA.donate && Q.get('demo') !== '1') SHOW = SHOW.filter(function(p){ return p === 'links'; });
+  if (Q.get('demo') !== '1') SHOW = SHOW.filter(function(p){ return p === 'links'; });
 
   var stage = document.getElementById('stage');
   if (Q.get('pos') === 'right') stage.classList.add('pos-right');
@@ -467,7 +465,7 @@
   function load(){
     var p = DEMO
       ? Promise.resolve(demoFetch())
-      : fetch('/api/donate-stats?live=1&t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); });
+      : Promise.resolve(null);
     p.then(function(d){
       if (!d || d.error) return;
       detect(d); render(d);

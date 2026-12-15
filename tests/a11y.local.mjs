@@ -35,7 +35,6 @@ const PUBLIC_PAGES = [
   "/entities",
   "/developers",
   "/docs",
-  "/pricing",
   "/overlay?demo=1"
 ];
 
