@@ -1,0 +1,35 @@
+{
+  "name": "i",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Your own link-in-bio page on Cloudflare Workers",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node scripts/check.mjs",
+    "stamp:version": "node scripts/stamp-version.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:seed": "node tests/seed.local.mjs",
+    "test:integration": "node tests/integration.local.mjs",
+    "test:ipn": "node tests/ipn.local.mjs",
+    "test:a11y": "node tests/a11y.local.mjs",
+    "backup:kv": "node scripts/kv-backup.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.2",
+    "wrangler": "^4.100.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "STATS_KV": {
+        "description": "Stores visits, guestbook and scores. A new namespace is created for you."
+      },
+      "STATS_PASSWORD": {
+        "description": "Password for your private `/stats` and `/admin/guestbook` pages. Choose a long one."
+      }
+    }
+  }
+}

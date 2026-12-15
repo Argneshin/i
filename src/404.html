@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f4faf6" />
+<title>{{title}}</title>
+<link rel="icon" href="/icon-64.png" type="image/png" sizes="64x64" />
+<link rel="stylesheet" href="/fonts.css" />
+<style nonce="{{CSP_NONCE}}">{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="{{home}}"><picture><source srcset="/logo.webp" type="image/webp" /><img src="/logo.png" alt="" width="40" height="40" /></picture>{{name}}</a>
+    <div class="lang" role="group" aria-label="{{langLabel}}">{{switch}}</div>
+  </header>
+  <main id="main" tabindex="-1" class="card">
+    <p class="code" aria-hidden="true">404</p>
+    <h1>{{heading}}</h1>
+    <p class="lede">{{msg}}</p>
+    <p class="asked">{{askedLabel}} <code dir="ltr">{{path}}</code></p>
+    <nav class="pills" aria-label="{{navLabel}}">{{links}}</nav>
+  </main>
+  <footer class="crf"><p class="sig">{{signature}}</p><p class="cr">{{copyright}}</p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker name: also the first part of your free address (NAME.ACCOUNT.workers.dev).
+  // This is the Worker that holds both custom domains (dev.rrast.ir and
+  // arshia.rrast.ir). Keep it equal to the deployed Worker, otherwise a plain
+  // `wrangler deploy` creates a new Worker and the live site keeps the old build.
+  "name": "i",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  // Keep variables that were set in the Cloudflare dashboard
+  "keep_vars": true,
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.md"], "fallthrough": true }],
+  "assets": { "directory": "./public" },
+  // No id needed: Cloudflare creates the KV namespace on the first deploy
+  "kv_namespaces": [{ "binding": "STATS_KV","id": "50224d5c094b41cbaefb329100474d63" }],
+  "durable_objects": { "bindings": [{ "name": "LOCK_DO", "class_name": "LockDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LockDO"] }],
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true }
+}
