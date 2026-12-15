@@ -72,10 +72,10 @@
   var I18N = {
     fa: {
       telegram: 'تلگرام', youtube: 'یوتوب', instagram: 'اینستاگرام', github: 'گیتهاب',
-      navProjects: 'پروژه‌ها', navBlog: 'نوشته‌ها', navShop: 'فروشگاه', navDarametShop: 'فروشگاه دارمت', navPricing: 'قیمت‌ها و پرداخت', pricingTeaserNote: 'بدون اشتراک، بدون هزینهٔ پنهان', darametShopAria: 'فروشگاه دارمت (در دارمت باز می‌شود)', skipToContent: 'رفتن به محتوا',
+      navProjects: 'پروژه‌ها', navBlog: 'نوشته‌ها', navShowcase: 'نمایش محصولات', skipToContent: 'رفتن به محتوا',
       latest: 'آخرین ویدیو', latestMany: 'آخرین ویدیوها',
-      fromChannel: 'از کانال', featured: 'پروژه‌ی منتخب', featuredProduct: 'محصول منتخب', featuredBuy: 'خرید', featuredOpenStore: 'هدایت به فروشگاه', updated: 'آپدیت', starsU: 'ستاره', forksU: 'فورک',
-      qr: 'کد QR', terminal: 'ترمینال', copyLink: 'کپی لینک', save: 'ذخیره', close: 'بستن', copied: 'کپی شد', progress: 'پیشرفت حمایت',
+      fromChannel: 'از کانال', featured: 'پروژه‌ی منتخب', featuredProduct: 'محصول منتخب', featuredOpenStore: 'View in store', updated: 'آپدیت', starsU: 'ستاره', forksU: 'فورک',
+      qr: 'کد QR', terminal: 'ترمینال', copyLink: 'کپی لینک', save: 'ذخیره', close: 'بستن', copied: 'کپی شد',
       views: 'بازدید', likes: 'لایک', comments: 'کامنت',
       members: 'عضو', subscribers: 'سابسکرایبر', stars: 'ستاره ★',
       guestbook: 'یادگاری', guestbookTitle: 'پیام‌های یادگاری', gbSubmit: 'ثبت پیام',
@@ -84,8 +84,8 @@
       gbNamePh: 'اسمت', gbMsgPh: 'یک پیام بنویس…', gbNameAria: 'نام تو', gbMsgAria: 'پیام تو',
       gbNameErr: 'نام باید دست‌کم ۲ حرف باشد.', gbTextErr: 'پیام باید دست‌کم ۲ حرف باشد.',
       gbLoading: 'در حال بارگذاری…', gbEmpty: 'هنوز پیامی نیست؛ اولین نفر باش!', gbLoadErr: 'بارگذاری پیام‌ها ناموفق بود.', gbSendErr: 'ارسال نشد؛ دوباره تلاش کن.',
-      goalLabel: 'هدف:', dmSub: 'از طریق دارمت', dmCountUnit: 'حمایت',
-      lastSupport: 'آخرین حمایت', newSupport: 'حمایت جدید رسید! 💚', beFirst: 'اولین حامی باش 💎', topDonor: 'حامی طلایی 👑',
+     
+     
       myCard: 'کارت من', achTitle: 'دستاوردها', achNew: 'دستاورد جدید', download: 'دانلود', share: 'اشتراک', cardMaking: 'در حال ساخت کارت…', cardErr: 'ساخت کارت ناموفق بود',
       mapTitle: 'بازدیدکننده‌ها از سراسر دنیا', mapCountries: 'کشور', mapVisits: 'بازدید', mapWeek: 'این هفته', mapYou: 'تو اینجایی',
       tipTitle: 'نکتهٔ روز لینوکس', tipCopy: 'کپی', tipNext: 'نکتهٔ بعدی',
@@ -93,10 +93,10 @@
     },
     en: {
       telegram: 'Telegram', youtube: 'YouTube', instagram: 'Instagram', github: 'GitHub',
-      navProjects: 'Projects', navBlog: 'Blog', navShop: 'Shop', navDarametShop: 'Daramet shop', navPricing: 'Pricing & payment', pricingTeaserNote: 'No subscription, no hidden fees', darametShopAria: 'Daramet shop (opens on Daramet)', skipToContent: 'Skip to content',
+      navProjects: 'Projects', navBlog: 'Blog', navShowcase: 'Showcase', skipToContent: 'Skip to content',
       latest: 'Latest video', latestMany: 'Latest videos',
-      fromChannel: 'From the channel', featured: 'Featured project', featuredProduct: 'Featured product', featuredBuy: 'Buy', featuredOpenStore: 'Open store', updated: 'Updated', starsU: 'stars', forksU: 'forks',
-      qr: 'QR code', terminal: 'Terminal', copyLink: 'Copy link', save: 'Save', close: 'Close', copied: 'Copied', progress: 'Campaign progress',
+      fromChannel: 'From the channel', featured: 'Featured project', featuredProduct: 'Featured product', featuredOpenStore: 'Open store', updated: 'Updated', starsU: 'stars', forksU: 'forks',
+      qr: 'QR code', terminal: 'Terminal', copyLink: 'Copy link', save: 'Save', close: 'Close', copied: 'Copied',
       views: 'views', likes: 'likes', comments: 'comments',
       members: 'members', subscribers: 'subscribers', stars: 'stars ★',
       guestbook: 'Guestbook', guestbookTitle: 'Messages', gbSubmit: 'Send Message',
@@ -105,8 +105,8 @@
       gbNamePh: 'Your name', gbMsgPh: 'Leave a message…', gbNameAria: 'Your name', gbMsgAria: 'Your message',
       gbNameErr: 'Your name needs at least 2 characters.', gbTextErr: 'Your message needs at least 2 characters.',
       gbLoading: 'Loading…', gbEmpty: 'No messages yet. Be the first!', gbLoadErr: 'Could not load messages.', gbSendErr: 'Could not send. Try again.',
-      goalLabel: 'Goal:', dmSub: 'via Daramet', dmCountUnit: 'donations',
-      lastSupport: 'Latest support', newSupport: 'New support just landed! 💚', beFirst: 'Be the first supporter 💎', topDonor: 'Top Supporter 👑',
+     
+     
       myCard: 'My card', achTitle: 'Achievements', achNew: 'New achievement', download: 'Download', share: 'Share', cardMaking: 'Making your card…', cardErr: 'Could not make the card',
       mapTitle: 'Visitors around the world', mapCountries: 'countries', mapVisits: 'visits', mapWeek: 'this week', mapYou: 'you are here',
       tipTitle: 'Linux tip of the day', tipCopy: 'Copy', tipNext: 'Next tip',
@@ -487,172 +487,7 @@
     });
   }
 
-  var donate = window.DONATE;
   function fmtT(n){ return Number(n || 0).toLocaleString('en-US'); }
-  function countTo(node, to){
-    if (reduce){ node.textContent = fmtT(to); return; }
-    var from = parseInt((node.textContent || '0').replace(/,/g, ''), 10) || 0, start = null;
-    function step(ts){
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / 1200);
-      node.textContent = fmtT(Math.round(from + (to - from) * easeOutExpo(p)));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  // support card: "X left to the goal" line
-  function donateExtras(goal, cur){
-    var el = document.getElementById('dremain');
-    if (!el) return;
-    if (!(goal > 0)) { el.hidden = true; return; }
-    var left = goal - cur;
-    el.hidden = false;
-    if (left <= 0) el.textContent = lang === 'fa' ? 'هدف کامل شد 🎉' : 'Goal reached 🎉';
-    else el.textContent = lang === 'fa' ? fmtT(left) + ' ' + I18N.fa.toman + ' تا هدف باقی مانده' : fmtT(left) + ' ' + I18N.en.toman + ' to go';
-  }
-  function renderDonate(){
-    var goal = (donate && donate.goal) ? donate.goal : 0;
-    var cur = (donate && donate.current) ? donate.current : 0;
-    var name = (donate && (donate.title || donate.goal_name)) ? (donate.title || donate.goal_name) : null;
-    
-    if (name === SITE.text.fa.goalDefault || name === SITE.text.en.goalDefault) name = I18N[lang].goalDefault;
-    var goalNameEl = document.getElementById('dgoalName');
-    if (goalNameEl && name) {
-      goalNameEl.textContent = name;
-    }
-    
-    var tank = document.getElementById('tank');
-    if (tank) tank.hidden = false;
-    var dnums = document.getElementById('dnums');
-    if (dnums) dnums.hidden = false;
-
-    var pct = (donate && typeof donate.percent === 'number' && donate.percent > 0) ? donate.percent : (goal > 0 ? ((cur / goal) * 100) : 0);
-    setTimeout(function(){
-      var fill = document.getElementById('dfill');
-      if (fill) fill.style.width = Math.min(100, Math.max(cur > 0 ? 1.5 : 0, pct)) + '%';
-    }, 150);
-
-    var dpct = document.getElementById('dpct');
-    if (dpct) dpct.textContent = (pct > 0 && pct < 1 ? pct.toFixed(1) : Math.floor(pct)) + '%';
-    if (tank) tank.setAttribute('aria-valuenow', Math.floor(pct));
-
-    var dcur = document.getElementById('dcur');
-    if (dcur) countTo(dcur, cur);
-    var dgoal = document.getElementById('dgoal');
-    if (dgoal) dgoal.textContent = fmtT(goal);
-
-    var pod = document.getElementById('podium');
-    var top = (donate && donate.top) ? donate.top.slice(0, 3) : [];
-    var medals = ['👑', '🥈', '🥉'];
-    if (pod) {
-      pod.innerHTML = '';
-      top.forEach(function(d, i){
-        if (!d) return;
-        var box = document.createElement('div');
-        box.className = 'pod p' + (i + 1);
-        var topRow = document.createElement('div');
-        topRow.className = 'pod-top';
-        var m = document.createElement('span');
-        m.className = 'medal';
-        m.textContent = medals[i] || '🎖️';
-        topRow.appendChild(m);
-        if (i === 0) {
-          var badge = document.createElement('span');
-          badge.className = 'crown-badge';
-          badge.textContent = (I18N[lang] && I18N[lang].topDonor) ? I18N[lang].topDonor : (lang === 'fa' ? 'حامی طلایی 👑' : 'Top Supporter 👑');
-          topRow.appendChild(badge);
-        }
-        var n = document.createElement('span');
-        n.className = 'pn';
-        n.textContent = (d.crypto ? '⚡ ' : '') + d.name;
-        n.setAttribute('dir', 'auto');
-        var a = document.createElement('span');
-        a.className = 'pa';
-        a.innerHTML = fmtT(d.amount) + ' <em class="tunit">' + I18N[lang].toman + '</em>';
-        if (i === 0) {
-          var sp = [['12%','18%','0s','.8rem'], ['86%','24%','.9s','1rem'], ['22%','78%','1.7s','.7rem'], ['78%','74%','.4s','.9rem'], ['50%','8%','1.3s','.75rem']];
-          sp.forEach(function(q){
-            var s1 = document.createElement('i');
-            s1.className = 'spark';
-            s1.textContent = '✦';
-            s1.style.setProperty('--x', q[0]); s1.style.setProperty('--y', q[1]);
-            s1.style.setProperty('--d', q[2]); s1.style.setProperty('--sz', q[3]);
-            box.appendChild(s1);
-          });
-        }
-        box.appendChild(topRow);
-        box.appendChild(n);
-        box.appendChild(a);
-        pod.appendChild(box);
-      });
-      pod.hidden = !top.length;
-    }
-
-    var last = document.getElementById('dlast');
-    if (last) {
-      if (donate && donate.last && donate.last.name){
-        last.hidden = false;
-        var whoEl = last.querySelector('.who');
-        if (whoEl) whoEl.textContent = (donate.last.crypto ? '⚡ ' : '') + donate.last.name;
-        var amtEl = last.querySelector('.amt');
-        if (amtEl) amtEl.innerHTML = fmtT(donate.last.amount) + ' <em class="tunit">' + I18N[lang].toman + '</em>';
-      } else {
-        last.hidden = true;
-      }
-    }
-
-    var dm = donate && donate.dm;
-    var dmCard = document.getElementById('dm');
-    if (dmCard && dm){
-      dmCard.hidden = false;
-      if (dm.link) dmCard.href = dm.link;
-      var dmName = document.getElementById('dmName');
-      if (dmName && (dm.displayname || dm.username)) dmName.textContent = dm.displayname || dm.username;
-      var dmAv = document.getElementById('dmAv');
-      if (dmAv && dm.avatar){ dmAv.src = dm.avatar; dmAv.hidden = false; }
-      var dmTotal = document.getElementById('dmTotal');
-      if (dmTotal) countTo(dmTotal, dm.total || 0);
-      var dmCount = document.getElementById('dmCount');
-      if (dmCount) dmCount.textContent = fmtT(dm.count || 0);
-    }
-
-    var note = document.getElementById('dnote');
-    if (note) {
-      if (donate && donate.unavailable) {
-        note.hidden = false;
-        note.className = 'dnote warn';
-        note.textContent = lang === 'fa' ? 'آمار حمایت از دارمت دریافت نشد؛ عددی نمایش داده نمی‌شود.' : 'Daramet figures could not be loaded; no number is shown.';
-      } else if (donate && donate.stale) {
-        note.hidden = false;
-        note.className = 'dnote';
-        var at = donate.updatedAt ? new Date(donate.updatedAt) : null;
-        var when = at && !isNaN(at.getTime()) ? at.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' }) : '';
-        note.textContent = (lang === 'fa' ? 'دارمت الان پاسخ نداد؛ آخرین مقدار معتبر' : 'Daramet did not answer; last valid reading') + (when ? ' — ' + when : '');
-      } else {
-        note.hidden = true;
-        note.textContent = '';
-      }
-    }
-
-    var waiting = document.getElementById('dwaiting');
-    var hasSupporters = (top.length > 0) || (donate && donate.last && donate.last.name) || Boolean(dm && dm.total > 0);
-    donateExtras(goal, cur);
-    if (waiting) {
-      waiting.hidden = Boolean(hasSupporters);
-    }
-  }
-  function loadDonate(){
-    viaBoot('donate', '/api/donate-stats').then(function(d){
-      var prev = donate; donate = d; renderDonate();
-      if (prev && d.current > prev.current) celebrate(prev, d);
-    }).catch(function(){});
-  }
-  if (!off('donate')){
-    renderDonate();
-    loadDonate();
-    setInterval(function(){ if (pollOk()) loadDonate(); }, 45000);
-  }
-
   var qrDialog = document.getElementById('qrDialog');
   var qrOpen = document.getElementById('qrOpen');
   if (!qrDialog.querySelector('svg')) qrOpen.hidden = true;
@@ -1038,7 +873,6 @@
     renderVideo();
     renderPosts();
     renderProject(false);
-    renderDonate();
     if (window.LZ_FEAT && window.LZ_FEAT.lang) window.LZ_FEAT.lang();
     if (animate){ try { localStorage.setItem('lang', lang); } catch (e) {} }
   }
@@ -1261,22 +1095,15 @@
     { id: 'thrice', ic: '🔥', fa: ['همیشگی', 'سه بار سر زدی'], en: ['Regular', 'You visited three times'] },
     { id: 'explorer', ic: '🧭', fa: ['کاوشگر', 'سه تا لینک مختلف رو باز کردی'], en: ['Explorer', 'You opened three different links'] },
     { id: 'card', ic: '🪪', fa: ['کارت‌دار', 'کارت بازدیدکننده‌ات رو ساختی'], en: ['Card Holder', 'You made your visitor card'] },
-    { id: 'supporter', ic: '💛', fa: ['حامی', 'روی حمایت کلیک کردی'], en: ['Supporter', 'You clicked support'] },
-    { id: 'shop1-open', ic: '🛍️', fa: ['فروشگاه‌گرد', 'فروشگاه را باز کردی'], en: ['Shopper', 'You opened the shop'] },
-    { id: 'shop1-invoice', ic: '🧾', fa: ['فاکتورساز', 'برای خرید از فروشگاه فاکتور ساختی'], en: ['Invoice starter', 'You created a shop invoice'] },
-    { id: 'shop1-buy', ic: '🎁', fa: ['خریدار', 'پرداختت تأیید شد'], en: ['Buyer', 'Your payment was confirmed'] },
-    { id: 'daramet-shop', ic: '🏪', fa: ['دارمتی', 'فروشگاه دارمت را باز کردی'], en: ['Daramet visitor', 'You opened the Daramet shop'] },
-    { id: 'shop-custom', ic: '🧾', fa: ['فاکتورساز', 'فرم پرداخت دلخواه را باز کردی'], en: ['Invoicer', 'You opened the custom payment form'] },
     { id: 'snake', ic: '🐍', fa: ['مارباز', 'توی اسنیک 5 امتیاز گرفتی'], en: ['Snake Charmer', 'You scored 5 in Snake'] },
     { id: 'tipper', ic: '💡', fa: ['نکته‌چین', 'یه دستور از نکتهٔ روز کپی کردی'], en: ['Tipster', 'You copied a tip command'] },
     { id: 'night', ic: '🦉', fa: ['جغد شب', 'نصفه‌شب سر زدی'], en: ['Night Owl', 'You visited in the middle of the night'] }
   ];
   // Purchase/invoice achievements are server-verified: the browser may not unlock
   // them on its own. They are only applied from /api/achievements responses.
-  var SERVER_VERIFIED_ACHIEVEMENTS = ['shop1-invoice', 'shop1-buy'];
   // All other achievements are local-only: they live in localStorage and can be
   // edited by the visitor. They grant no payment, access or permission.
-  var LOCAL_ONLY_ACHIEVEMENTS = ['terminal', 'egg', 'guest', 'thrice', 'explorer', 'card', 'supporter', 'shop1-open', 'daramet-shop', 'shop-custom', 'snake', 'tipper', 'night'];
+  var LOCAL_ONLY_ACHIEVEMENTS = ['terminal', 'egg', 'guest', 'thrice', 'explorer', 'card', 'snake', 'tipper', 'night'];
   var got = {};
   try { (JSON.parse(lsGet('lz_ach', '[]')) || []).forEach(function(id){ got[id] = 1; }); } catch (e) {}
   window.LZ_UNLOCK = unlock;
@@ -1302,7 +1129,6 @@
   }
   function unlock(id){
     if (off('achievements')) return;
-    if (SERVER_VERIFIED_ACHIEVEMENTS.indexOf(id) !== -1) return; // server-verified only
     if (got[id]) return;
     var a = null;
     for (var i = 0; i < ACH.length; i++) if (ACH[i].id === id) a = ACH[i];
@@ -1335,8 +1161,6 @@
   byId('achBtn').addEventListener('click', function(){ renderAch(); openDlg(achDialog); });
   byId('achClose').addEventListener('click', function(){ closeDlg(achDialog); });
   achDialog.addEventListener('click', function(e){ if (e.target === achDialog) closeDlg(achDialog); });
-  var dbtns = document.querySelectorAll('.dbtn');
-  for (var db = 0; db < dbtns.length; db++) dbtns[db].addEventListener('click', function(){ unlock('supporter'); });
 
   // ── boot sequence + decrypting title ──
   function decryptTitle(){
@@ -1400,7 +1224,7 @@
 
   // ── "connecting…" effect when a link is clicked (desktop only) ──
   function nameOfHref(href){ return (String(href || '').slice(4).split('?')[0] || '').toLowerCase(); }
-  var CONNECT_HOST = { project: 'github.com', video: 'youtube.com', post: 't.me', donate: 'donate', crypto: 'donate' };
+  var CONNECT_HOST = { project: 'github.com', video: 'youtube.com', post: 't.me' };
   SITE.links.forEach(function(l){ CONNECT_HOST[l.id] = l.host; });
   var cfxEl = null, cfxBusy = false;
   function typeInto(box, text, speed, cls){
@@ -2236,51 +2060,6 @@
   renderTip();
 
   // ── FX: live-support celebration, idle "everything falls", scroll reveal ──
-  function fxSupportMsg(prev, d, lg){
-    var l = d && d.last, pl = prev && prev.last;
-    if (!l || !l.name || (pl && pl.name === l.name && pl.amount === l.amount)) return null;
-    var who = (l.crypto ? '⚡ ' : '') + String(l.name).slice(0, 30), amt = l.amount > 0 ? fmtT(l.amount) : '';
-    if (lg === 'fa') return '❤️ ' + who + ' همین الان ' + (amt ? amt + ' ' + I18N.fa.toman + ' ' : '') + 'حمایت کرد!';
-    return '❤️ ' + who + ' just supported' + (amt ? ' with ' + amt + ' ' + I18N.en.toman : '') + '!';
-  }
-  function fxConfetti(origin){
-    if (reduce) return;
-    var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    var cv = document.createElement('canvas'), c = cv.getContext('2d');
-    if (!c) return;
-    cv.className = 'fx-confetti'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    document.body.appendChild(cv);
-    var r = origin ? origin.getBoundingClientRect() : null, onScreen = r && r.bottom > 0 && r.top < H;
-    var ox = onScreen ? r.left + r.width / 2 : W / 2, oy = onScreen ? Math.max(40, r.top + r.height * 0.3) : H * 0.3;
-    var COLS = ['#3f9e78', '#2f7f5f', '#5cbb8e', '#8fd0b4', '#b8ecd4', '#8fd9b5', '#cfe9dd'], bits = [], n = W < 700 ? 70 : 140, i;
-    for (i = 0; i < n; i++){
-      var a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9;
-      bits.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 7, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, col: COLS[i % COLS.length] });
-    }
-    var t0 = performance.now(), last = t0;
-    function tick(now){
-      var t = (now - t0) / 1000, k = Math.min(3, (now - last) / 16.7);
-      last = now;
-      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
-      c.globalAlpha = t > 2.4 ? Math.max(0, 1 - (t - 2.4) / 0.8) : 1;
-      for (var j = 0; j < bits.length; j++){
-        var b = bits[j], co, si;
-        b.vx *= Math.pow(0.985, k); b.vy = b.vy * Math.pow(0.985, k) + 0.32 * k; b.x += b.vx * k; b.y += b.vy * k; b.r += b.vr * k;
-        co = Math.cos(b.r) * dpr; si = Math.sin(b.r) * dpr;
-        c.setTransform(co, si, -si, co, b.x * dpr, b.y * dpr);
-        c.fillStyle = b.col; c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 1.7)) + 1);
-      }
-      if (t < 3.2) requestAnimationFrame(tick); else cv.remove();
-    }
-    requestAnimationFrame(tick);
-  }
-  function celebrate(prev, d){
-    var el = document.getElementById('donate');
-    if (el){ el.classList.remove('boost'); void el.offsetWidth; el.classList.add('boost'); }
-    toast(fxSupportMsg(prev, d, lang) || I18N[lang].newSupport, 5000);
-    fxConfetti(el);
-  }
-  if (/[?&]fx=donate/.test(location.search)) setTimeout(function(){ celebrate({ current: 0 }, { current: 1, last: { name: 'Demo', amount: 250000 } }); }, 2500);
 
   // idle: every card on screen falls to the floor (gravity, a small bounce, the page shakes), then springs back on wake
   var fxFallen = [];
@@ -2347,7 +2126,7 @@
   function wake(){
     var gap = Date.now() - lastAct;
     lastAct = Date.now();
-    if (gap > 300000){ loadDonate(); loadGeo(); }
+    if (gap > 300000){ loadGeo(); }
     if (isIdle){
       isIdle = false;
       document.documentElement.classList.remove('idle');
@@ -2594,12 +2373,36 @@
     bar.className = 'ad-banner';
     bar.href = ad.url || '#';
     if (ad.url) { bar.target = '_blank'; bar.rel = 'noopener'; }
-    bar.style.setProperty('--ad-c', ad.color || '79,191,146');
+    bar.style.setProperty('--ad-c', ad.color || '249,115,22');
     var span = document.createElement('span');
     span.className = 'ad-banner-text';
     span.textContent = text;
     bar.appendChild(span);
     document.body.appendChild(bar);
+  })();
+
+  // ── scroll reveal: cards fade + slide up as they enter the viewport ──
+  (function(){
+    var els = document.querySelectorAll('.grid > section, .grid > a.tile, .grid > a.project, .grid > nav.pages, .grid > .quick, .side footer, .side .profile');
+    if (!els.length) return;
+    var list = [];
+    for (var i = 0; i < els.length; i++){
+      var el = els[i];
+      if (el.hidden) continue;
+      el.classList.add('reveal');
+      el.style.setProperty('--rd', Math.min(i, 6) * 45 + 'ms');
+      list.push(el);
+    }
+    if (reduce || !('IntersectionObserver' in window)){
+      for (var j = 0; j < list.length; j++) list[j].classList.add('in');
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    list.forEach(function(el){ io.observe(el); });
   })();
 
   window.LZ_FEAT = { lang: function(){ renderGreet(); renderAch(); renderTip(); mapRender(); snBoardLoad(); } };

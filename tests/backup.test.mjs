@@ -5,7 +5,7 @@ import { planKeyRestore } from "../src/restore.js";
 
 const keys = {
   "content:v1": JSON.stringify({ projects: [], posts: [] }),
-  "shop:v1": JSON.stringify({ products: [], custom: { enabled: false, min: 1000 } }),
+  "shop:v1": JSON.stringify({ products: [], featuredId: "" }),
   "noapay:order:abc12345": JSON.stringify({ ref: "abc12345", status: "paid" }),
   "noapay:invoice:tok1": "abc12345",
   "guestbook:v1": JSON.stringify([{ id: "1", text: "hi" }]),
@@ -58,7 +58,7 @@ test("a valid full backup passes and keeps the data keys", async () => {
 
 test("an edited or truncated file is rejected by its checksum", async () => {
   const doc = await buildBackupDoc(keys);
-  doc.keys["shop:v1"] = JSON.stringify({ products: [], custom: { enabled: true, min: 1 } });
+  doc.keys["shop:v1"] = JSON.stringify({ products: [], featuredId: "x" });
   const check = await validateBackupDoc(doc);
   assert.equal(check.ok, false);
   assert.match(check.error, /checksum/);

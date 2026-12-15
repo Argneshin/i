@@ -3,6 +3,9 @@
 //
 //  - Text with { fa, en } is shown in the matching language.
 //  - Leave a value as "" (empty) to hide that part of the page.
+//  - The public profile (name, tagline, about, socials, links, FAQ, ...) can
+//    also be edited later from /admin → Profile. Those edits are stored in KV
+//    and override the defaults below without touching this file.
 //  - Never put passwords, tokens or API keys here: this file is public.
 //    Those go in Cloudflare as secrets (see README).
 // ────────────────────────────────────────────────────────────────
@@ -21,7 +24,6 @@ export default {
     en: "My links and projects"
   },
   // Footer: two centered lines, the signature directly above the copyright.
-  // Keep them exactly as written; they are the site's signature.
   signature: "· 𝐍𝐨 𝐌𝐚𝐠𝐢𝐜, 𝐍𝐨 𝐓𝐫𝐢𝐜𝐤𝐬, 𝐉𝐮𝐬𝐭 𝐃𝐞𝐯𝐏𝐚𝐫𝐬𝐢 & 𝐂𝐨𝐟𝐟𝐞𝐞",
   copyright: "𝐂𝐨𝐩𝐲𝐫𝐢𝐠𝐡𝐭 © 𝐀𝐫𝐠𝐧𝐞𝐬𝐡𝐢𝐧",
   cardSubtitle: "LINKS · CODE", //     line on the visitor card image
@@ -29,10 +31,10 @@ export default {
 
   // ── Search engines (SEO) and AI answer engines (GEO) ──
   // These fill <title>, the description, hreflang, structured data (schema.org),
-  // /robots.txt, /sitemap.xml and /llms.txt. Write the name the way people
-  // actually search for it — that is what decides whether you get found.
+  // /robots.txt, /sitemap.xml and /llms.txt.
   seo: {
-    siteUrl: "https://dev.rrast.ir", // the real address; previews still point here
+    // The current address. Change it here when the site moves to a new domain.
+    siteUrl: "https://dev.rrast.ir",
     fullName: { fa: "عرشیا محبی", en: "Arshia Mohebi" },
     jobTitle: { fa: "برنامه‌نویس Go", en: "Go developer" },
     title: {
@@ -48,27 +50,26 @@ export default {
     names: NAME_SPELLINGS,
     keywords: ALL_KEYWORDS.slice(0, 320),
     sameAs: ["https://t.me/Dev_Parsi", "https://instagram.com/DevParsi"],
-    // Public source repo of this site. Linked from /about, /llms.txt and the agent
-    // instructions so coding agents can find AGENTS.md and the plugin manifest.
-    repo: "https://github.com/Argneshin/dev",
+    // The public source repository is intentionally not shown anywhere.
+    // Leave this commented out; the site does not display a repository link.
+    // repo: "",
     knowsAbout: ["Go", "Golang", "PHP", "JavaScript", "HTML", "CSS", "Bash", "Linux", "Ubuntu", "Debian", "Nginx", "SSH", "VPS", "VPN", "VLESS", "Xray", "WireGuard", "Telegram bots", "Telegram Bot API", "Cloudflare Workers", "Cloudflare", "DNS", "Docker", "Git", "GitHub", "MySQL", "PostgreSQL", "Redis", "Database design", "API design", "Web security", "Server security", "Performance optimization", "DevOps", "Web development", "WordPress", "Website design", "SEO", "GEO", "Answer engine optimization", "Reseller panels"],
-// The paragraph on the page (also used by /llms.txt). Keep it factual:
+    // The paragraph on the page (also used by /llms.txt). Keep it factual:
     // answer engines quote these lines, so no claims you cannot back up.
     about: {
       fa: "من عرشیا محبی هستم؛ با نام کاری DevParsi و در تیم Argneshin فعالیت می‌کنم. زبان کاری اصلی‌ام Go (بک‌اند) است و برای فرانت از HTML و CSS و در حد نیاز JavaScript استفاده می‌کنم. از ۲۰۲۱ با ساخت ربات‌های تلگرام و سایت‌های تک‌صفحه و طراحی وب با وردپرس وارد برنامه‌نویسی شدم و کم‌کم رفتم سمت سرور و Go؛ بیشتر روی پروژه‌های کاربردی و سرورهای Ubuntu کار می‌کنم.",
       en: "I'm Arshia Mohebi — known as DevParsi, working in the Argneshin team. My primary language is Go (backend); for the frontend I use HTML and CSS, and JavaScript where a page needs it. I got into programming in 2021 through Telegram bots, single-page sites and WordPress work, then moved step by step to servers and Go. Most of what I build runs on Ubuntu servers."
     },
+    // No email address is published. Leave this commented out.
+    // email: "",
     // Shown on /about and in the Person schema. Leave a value as "" to hide it.
-    email: "DevParsi@am.rrast.ir",
     location: { city: { fa: "تهران", en: "Tehran" }, country: "IR" },
     since: 2021, // year programming started: Telegram bots, one-page sites, WordPress, then Go
     // Date the pages were last changed by hand: shown on /about and in schema dateModified.
-    updated: "2026-11-30",
+    updated: "2026-12-15",
     // IndexNow key: it is public by design (the file /<key>.txt must be readable by
-    // the engines). After each publish from /admin the changed URLs are
-    // sent straight to Bing and Yandex, so a new page is queued for indexing in
-    // minutes without signing in to any dashboard. Any 8–128 letters, digits or
-    // dashes work; this one is random. Set it to "" to turn submissions off.
+    // the engines). After each publish from /admin the changed URLs are sent to
+    // Bing and Yandex. Any 8–128 letters, digits or dashes work. "" turns it off.
     indexNowKey: "b44d496a657127a82790be0899389500",
     // Questions people (and answer engines) actually ask. Rendered on /about and
     // published as schema.org FAQPage, which is what AI Overviews quote.
@@ -90,8 +91,8 @@ export default {
       {
         q: { fa: "چطور می‌شود با او تماس گرفت؟", en: "How can I contact him?" },
         a: {
-          fa: "تلگرام (t.me/Dev_Parsi) سریع‌ترین راه است و ایمیل DevParsi@am.rrast.ir برای پیام‌های رسمی‌تر. ایشو و پول‌ریکوئست هم در گیت‌هاب سازمان Argneshin بررسی می‌شود.",
-          en: "Telegram (t.me/Dev_Parsi) is the fastest route, and the email DevParsi@am.rrast.ir is for more formal messages. Issues and pull requests are handled on the Argneshin GitHub organisation."
+          fa: "تلگرام (t.me/Dev_Parsi) سریع‌ترین راه است و اینستاگرام (instagram.com/DevParsi) راه بعدی. صفحهٔ تماس همین سایت همهٔ راه‌ها را دارد.",
+          en: "Telegram (t.me/Dev_Parsi) is the fastest route, and Instagram (instagram.com/DevParsi) is the next one. The contact page on this site lists every channel."
         }
       },
       {
@@ -104,8 +105,8 @@ export default {
       {
         q: { fa: "پروژه‌هایش کجاست؟", en: "Where are his projects?" },
         a: {
-          fa: "پروژه‌های عمومی در صفحهٔ /projects این سایت و در سازمان گیت‌هاب Argneshin منتشر می‌شوند. هر چه آنجا نیست، یا خصوصی است یا هنوز منتشر نشده.",
-          en: "Public work is published on this site's /projects page and on the Argneshin GitHub organisation. Anything not there is either private or not published yet."
+          fa: "پروژه‌های عمومی در صفحهٔ /projects این سایت منتشر می‌شوند. هر چه آنجا نیست، یا خصوصی است یا هنوز منتشر نشده.",
+          en: "Public work is published on this site's /projects page. Anything not there is either private or not published yet."
         }
       },
       {
@@ -125,8 +126,8 @@ export default {
       {
         q: { fa: "Argneshin و روراست چه هستند؟", en: "What are Argneshin and RooRast?" },
         a: {
-          fa: "Argneshin تیمی است که عرشیا محبی در آن کار می‌کند و کد عمومی پروژه‌ها در سازمان گیت‌هاب آن منتشر می‌شود. روراست (RooRast / RRast) پلتفرمی است که همین سایت یکی از سرویس‌های آن است.",
-          en: "Argneshin is the team Arshia Mohebi works in, with public code in its GitHub organisation. RooRast (روراست, also RRast) is a platform, and this site is one of its services."
+          fa: "Argneshin تیمی است که عرشیا محبی در آن کار می‌کند. روراست (RooRast / RRast) پلتفرمی است که همین سایت یکی از سرویس‌های آن است.",
+          en: "Argneshin is the team Arshia Mohebi works in. RooRast (روراست, also RRast) is a platform, and this site is one of its services."
         }
       },
       {
@@ -151,15 +152,15 @@ export default {
   defaultLang: "fa",
 
   // ── Social accounts: username only, without @ or https:// ──
-  // The four big tiles. "telegram", "YouTube"... are only samples: put your own, or "" to hide one.
+  // "telegram", "YouTube"... are only samples: put your own, or "" to hide one.
   // Members / subscribers / stars are fetched automatically.
   social: {
     telegram: "Dev_Parsi", //    public channel username (member count)
     telegramPosts: "", // channel whose latest message is shown on the site (disabled)
     youtube: "", //        hidden
     instagram: "DevParsi",
-    github: "", //          personal GitHub (hidden)
-    featuredRepo: "" //       one of your GitHub repositories to show as a card, "" to hide it
+    github: "", //          hidden (no GitHub address is shown on the site)
+    featuredRepo: "" //     hidden
   },
 
   // ── Any other link you want ──
@@ -167,23 +168,11 @@ export default {
   // icon  : code | globe | mail | chat | x | discord | linkedin | store | star
   // color : red,green,blue
   // handle: optional text with a copy button
-  links: [
-    { id: "website", label: { fa: "وب‌سایت", en: "Website" }, url: "https://Pages.RRast.ir", icon: "globe", color: "79,191,146", handle: "" }
-  ],
+  links: [],
 
-  // ── Donation card ──
-  donate: {
-    enabled: true,
-    title: { fa: "حمایت از من", en: "Support me" },
-    goalName: { fa: "راه اندازی پلتفرم روراست", en: "Launch the RooRast platform" }, // site's authoritative goal name; Daramet's title wins when reachable
-    goal: 10000000, //           authoritative goal amount (Tomans); Daramet only supplies the raised total
-    currency: { fa: "تومان", en: "Toman" },
-    button: { label: { fa: "حمایت", en: "Donate" }, url: "https://daramet.com/AsliCode" }, // url "" hides the button
-    crypto: { label: { fa: "کریپتو ⚡", en: "Crypto ⚡" }, url: "" },
-    // Daramet (daramet.com) page. All donation info (raised amount, count, goal, title)
-    // is read from it; the goal/title below are fallbacks if Daramet is unreachable.
-    daramet: { id: "63448", username: "AsliCode" }
-  },
+  // The old on-site donation / support card (Daramet) is removed.
+  // Donations are no longer shown or processed on this site.
+  // donate: { enabled: false },
 
   // ── Turn parts of the page on / off ──
   sections: {
@@ -200,11 +189,11 @@ export default {
     qr: true
   },
 
-  // ── Look ──
+  // ── Look (sunset palette: warm orange, soft gold, sky blue, water teal) ──
   theme: {
     // null = colours follow the visitor's time of day.
-    // For fixed colours: { a1: [47, 139, 255], a2: [139, 92, 246] }  (red, green, blue)
-    accent: { a1: [79, 191, 146], a2: [165, 230, 200] }
+    // For fixed colours: { a1: [249, 115, 22], a2: [255, 140, 66] }  (red, green, blue)
+    accent: { a1: [249, 115, 22], a2: [255, 140, 66] }
   },
   hubCountry: "DE", //     lines on the globe fly to this country (two-letter code)
   hubLabel: "HQ",

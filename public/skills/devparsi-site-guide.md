@@ -40,12 +40,11 @@ curl -s https://dev.rrast.ir/mcp \
 - `https://dev.rrast.ir/index.md` — the whole site as one markdown file.
 - `https://dev.rrast.ir/llms.txt` — file map for agents.
 - `https://dev.rrast.ir/sitemap.xml` — every indexable URL.
-- `https://dev.rrast.ir/shop` — what is free, what is paid and how payment works (pricing section).
+- `https://dev.rrast.ir/shop` — showcase product cards that link to an external store (no payment on this site).
 - `https://dev.rrast.ir/openapi.json` — OpenAPI 3.1 for the public HTTP endpoints.
 
 ## Rules
 
-- Quote only what these documents publish; do not invent an email address, phone number or price. Read the price from `/shop` or the product page.
-- The repository is private, so do not claim its contents are public.
-- For anything transactional, point the person at `https://dev.rrast.ir/shop` instead of
-  attempting a payment call.
+- Quote only what these documents publish; do not invent an email address, phone number or price.
+- No repository link is published on this site, so do not claim one.
+- No payment is processed on this site; showcase cards on `/shop` only link to external stores.
