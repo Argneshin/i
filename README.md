@@ -1,12 +1,24 @@
-# DevParsi — personal site
+<div align="center">
 
-My personal site on one Cloudflare Worker with static assets. No framework, no build step.
+<img src="public/logo.png" width="96" alt="DevParsi" />
+
+# DevParsi
+
+**Your own animated link page. Free, on Cloudflare, with one config file.**
+
 [فارسی](README.fa.md)
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Argneshin/i)
+
+<img src="docs/preview-en.png" alt="Screenshot" />
+
+</div>
+
+My personal site on one Cloudflare Worker with static assets. No framework, no build step. Fork or deploy your own copy with the button above and change `site.config.js`.
 
 ## What is here
 
-- A link-in-bio home page with a sunset theme: profile photo, social tiles with live numbers, latest videos, posts, featured project, visitor map, Linux tip and guestbook.
-- Scroll reveal animations (fade + slide up) and a light grid background. All motion is off with `prefers-reduced-motion`.
+- A link-in-bio home page in a pearl-white and pastel-green theme: profile photo, social tiles with live numbers, latest videos, posts, featured project, visitor map, Linux tip and guestbook.
 - A **showcase** page (`/shop`): product cards that only link to an external store. There is no checkout, no cart and no payment on this site.
 - Projects (`/projects`) and blog (`/blog`, `/blog/<slug>`, `/blog/feed.xml`) with markdown twins (`/*.md`) and RSS. Content comes from KV `content:v1`.
 - Private admin panel at `/admin` (Basic auth, password `STATS_PASSWORD`, any username).
@@ -51,10 +63,21 @@ Cards only link to `url` in a new tab. `/shop2` redirects to `/shop` with 301.
 
 ## Set it up
 
+### Option 1: one click (no terminal)
+
+You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and a [GitHub](https://github.com/signup) account.
+
+1. Press **Deploy to Cloudflare** above and follow the page. It copies this project to your GitHub, creates the storage and puts the site online.
+2. Choose a long password for `STATS_PASSWORD` when it asks.
+3. Open the new repository on **your** GitHub → `site.config.js` → pencil icon → put your name, accounts and links → **Commit changes**.
+4. Wait about a minute and refresh your site. Every commit is deployed again.
+
+### Option 2: terminal
+
 You need [Node.js](https://nodejs.org) 22 or newer and a free Cloudflare account.
 
 ```bash
-# put this project in a folder of your own (clone your copy of the repository)
+# fork or clone your own copy of the repository
 npm install
 # edit site.config.js, then open http://localhost:8787
 npm run dev
@@ -77,7 +100,7 @@ Set your domain in the Cloudflare dashboard: **Workers & Pages** → your worker
 | Logo and favicon | replace [`public/logo.png`](public) (square PNG) and run `scripts` or replace the icon files |
 | Image shown when the link is shared | replace [`public/og.png`](public) (1200×630) |
 | Linux tips | [`public/tips.js`](public/tips.js) |
-| Design | [`public/style.css`](public/style.css), theme variables are at the top and in the sunset layer at the end |
+| Design | [`public/style.css`](public/style.css), theme variables are at the top |
 | Page structure | [`src/home.html`](src/home.html) |
 | Browser behaviour | [`public/app.js`](public/app.js) |
 | Server side, API, bot | [`src/worker.js`](src/worker.js) |
@@ -86,7 +109,7 @@ Add an external link card on the home page:
 
 ```js
 links: [
-  { id: "blog", label: { fa: "وبلاگ", en: "Blog" }, url: "https://example.com", icon: "globe", color: "249,115,22", handle: "" }
+  { id: "blog", label: { fa: "وبلاگ", en: "Blog" }, url: "https://example.com", icon: "globe", color: "79,191,146", handle: "" }
 ]
 ```
 
@@ -95,6 +118,20 @@ Hide a part:
 ```js
 sections: { snake: false, map: false, project: false }
 ```
+
+Not a programmer? Give the repository to an AI coding tool (Claude Code, Cursor, ...) and say what you want. [`AGENTS.md`](AGENTS.md) explains the project to it.
+
+## Update later
+
+Deployed with one click: in your copy, add this repository as a second remote and merge.
+
+```bash
+git remote add upstream https://github.com/Argneshin/i.git
+git fetch upstream
+git merge upstream/main --allow-unrelated-histories
+```
+
+On a conflict in `site.config.js` or the images, keep your own version.
 
 ## Secrets
 

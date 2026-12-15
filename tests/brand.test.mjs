@@ -53,9 +53,17 @@ test("the source repository and any email address are not published", () => {
   // The site must not show the source repository or an email address.
   assert.ok(!/repo:\s*"https?:\/\//.test(config), "site.config.js must not enable seo.repo");
   assert.ok(!/email:\s*"mailto:/.test(config), "site.config.js must not enable seo.email");
-  for (const [name, src] of [["config", config], ["home.html", home], ["404.html", notFound], ["app.js", app], ["README.md", readme], ["README.fa.md", readmeFa]]) {
+  for (const [name, src] of [["config", config], ["home.html", home], ["404.html", notFound], ["app.js", app]]) {
     assert.ok(!/github\.com\/Argneshin\/i/i.test(src), name + " must not publish the source repository URL");
     assert.ok(!/github\.com\/Argneshin\/dev/i.test(src), name + " still points at the old repository");
+  }
+});
+
+test("README files carry the Deploy to Cloudflare button for the public repo", () => {
+  const button = "https://deploy.workers.cloudflare.com/?url=https://github.com/Argneshin/i";
+  for (const [name, src] of [["README.md", readme], ["README.fa.md", readmeFa]]) {
+    assert.ok(src.includes("[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](" + button + ")"), name + " must show the Deploy button for Argneshin/i");
+    assert.ok(!/Argneshin\/dev/.test(src), name + " still points at the old repository");
   }
 });
 

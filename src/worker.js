@@ -149,7 +149,7 @@ function cleanSocial(v) {
 function defaultProfile() {
   const s = BASE_SITE;
   const seo = s.seo || {};
-  const acc = s.theme && s.theme.accent ? s.theme.accent : { a1: [249, 115, 22], a2: [255, 140, 66] };
+  const acc = s.theme && s.theme.accent ? s.theme.accent : { a1: [79, 191, 146], a2: [165, 230, 200] };
   const rgbHex = (a) => "#" + (Array.isArray(a) ? a.slice(0, 3) : [249, 115, 22]).map((n) => Math.max(0, Math.min(255, Number(n) || 0)).toString(16).padStart(2, "0")).join("");
   return {
     name: s.name || "",
@@ -251,9 +251,9 @@ function seoSameAs() {
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 function handleOverlay(request, url) {
   if (!Object.keys(LINKS).length) return notFoundResponse("/overlay");
-  const NAMES = { telegram: ["تلگرام", "Telegram", "249,115,22"], youtube: ["یوتیوب", "YouTube", "255,140,66"], instagram: ["اینستاگرام", "Instagram", "125,211,252"], github: ["گیت‌هاب", "GitHub", "94,234,212"] };
+  const NAMES = { telegram: ["تلگرام", "Telegram", "63,158,120"], youtube: ["یوتیوب", "YouTube", "79,191,146"], instagram: ["اینستاگرام", "Instagram", "92,180,145"], github: ["گیت‌هاب", "GitHub", "58,157,120"] };
   const items = Object.keys(NAMES).filter((k) => LINKS[k]).map((k) => ({ k, fa: NAMES[k][0], en: NAMES[k][1], c: NAMES[k][2], h: handleOf(k) }));
-  for (const l of EXTRA_LINKS) items.push({ k: l.id, fa: tr(l.label, "fa"), en: tr(l.label, "en"), c: /^[\d, ]+$/.test(l.color || "") ? l.color : "249,115,22", h: handleOf(l.id) });
+  for (const l of EXTRA_LINKS) items.push({ k: l.id, fa: tr(l.label, "fa"), en: tr(l.label, "en"), c: /^[\d, ]+$/.test(l.color || "") ? l.color : "79,191,146", h: handleOf(l.id) });
   const qrs = {};
   for (const it of items) {
     try {
@@ -472,7 +472,7 @@ var worker_default = {
         const name = escHtml(tr(fp.name, lang) || tr(fp.name, "en") || tr(fp.name, "fa") || fp.id);
         const desc = escHtml(tr(fp.desc, lang) || tr(fp.desc, "en") || tr(fp.desc, "fa") || "");
         const priceLabel = fp.priceLabel ? '<span class="pmeta"><span class="pchip"><b class="num">' + escHtml(fp.priceLabel) + "</b></span></span>" : "";
-        fpHtml = '<section class="project showcase" data-c="249,115,22" data-d=".55s" aria-label="Showcase product"><span class="edge"></span>' +
+        fpHtml = '<section class="project showcase" data-c="96,180,150" data-d=".55s" aria-label="Showcase product"><span class="edge"></span>' +
           '<span class="ptop2"><span class="clabel"><i class="cpulse"></i><span data-i18n="featuredProduct">' + escHtml(L("محصول نمایشی", "Showcase product")) + '</span></span></span>' +
           '<span class="pname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H7"/></svg><b>' + name + "</b></span>" +
           (desc ? '<span class="pdesc" dir="auto">' + desc + "</span>" : "") + priceLabel +
@@ -3514,10 +3514,10 @@ var PAGES = {
 // The home page gets these from public/style.css; the server-rendered pages do
 // not load that file, so the skip link and the motion setting live here too.
 var A11Y_CSS = ".skip{position:fixed;inset-inline-start:12px;top:12px;z-index:1000;padding:.6rem 1rem;border-radius:999px;background:#fff;color:var(--link,#245f47);border:1px solid rgba(31,94,70,.18);box-shadow:0 8px 24px rgba(31,94,70,.18);font-size:.9rem;font-weight:700;text-decoration:none;transform:translateY(-160%);transition:transform .2s var(--ease,ease)}.skip:focus,.skip:focus-visible{transform:none;outline:2px solid var(--accent,#3f9e78);outline-offset:3px}main:focus{outline:none}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}html{scroll-behavior:auto}.cursor{display:none}}";
-var PROSE_CSS = `:root{--bg:#fff7ed;--accent:#f97316;--accent-dark:#ea580c;--link:#c2410c;--link-dark:#9a3412;--surface:rgba(255,255,255,.78);--border:rgba(180,83,9,.16);--text:#1f2937;--muted:#6b7280;--ink-soft:#4b5563;--green-4:#ffedd5;--shadow:0 12px 30px rgba(180,83,9,.10);--ease:cubic-bezier(.16,.8,.24,1);color-scheme:light}
+var PROSE_CSS = `:root{--bg:#f4faf6;--accent:#3f9e78;--accent-dark:#378c69;--link:#2b7355;--link-dark:#245f47;--surface:rgba(255,255,255,.72);--border:rgba(31,94,70,.12);--text:#1f322b;--muted:#5b7767;--ink-soft:#4f6a5d;--green-4:#e7f7ee;--shadow:0 12px 30px rgba(31,94,70,.08);--ease:cubic-bezier(.16,.8,.24,1);color-scheme:light}
 *{box-sizing:border-box}
 html{overflow-x:hidden;scrollbar-gutter:stable;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;padding:1rem 1rem 2.6rem;background-color:var(--bg);background-image:radial-gradient(900px 520px at 12% -8%,#ffedd5,transparent 62%),radial-gradient(760px 460px at 88% 4%,#e0f2fe,transparent 60%),radial-gradient(820px 620px at 50% 108%,#ccfbf1,transparent 62%),linear-gradient(180deg,#fffbf5,#fff7ed);background-attachment:fixed;background-repeat:no-repeat;color:var(--text);font-family:'Vazirmatn','Inter',sans-serif;font-size:16px;line-height:1.95;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;padding:1rem 1rem 2.6rem;background-color:var(--bg);background-image:radial-gradient(900px 520px at 12% -8%,#e2f6ea,transparent 62%),radial-gradient(760px 460px at 88% 4%,#edf7f1,transparent 60%),radial-gradient(820px 620px at 50% 108%,#e8f6ee,transparent 62%),linear-gradient(180deg,#fbfdfc,#f1f8f3);background-attachment:fixed;background-repeat:no-repeat;color:var(--text);font-family:'Vazirmatn','Inter',sans-serif;font-size:16px;line-height:1.95;-webkit-font-smoothing:antialiased}
 html[lang="en"] body{font-family:'Inter','Vazirmatn',sans-serif}
 .wrap{max-width:780px;margin:0 auto}
 header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding:.35rem .15rem 1rem}
@@ -4967,12 +4967,12 @@ function profileForm(prof, lang, hasOverrides) {
     '<div class="row2">' + f("prYoutube", "YouTube", prof.social.youtube, ' dir="ltr"') + f("prGithub", "GitHub", prof.social.github, ' dir="ltr"') + "</div>" +
     '<p class="adm-note">' + escHtml(L("خالی گذاشتن هر کدام آن شبکه را از سایت پنهان می‌کند.", "Leaving one empty hides that network from the site.")) + "</p>" +
     "</fieldset>" +
-    "<fieldset><legend>" + escHtml(L("رنگ‌ها (پالت غروب)", "Colours (sunset palette)")) + "</legend>" +
+    "<fieldset><legend>" + escHtml(L("رنگ‌ها", "Colours")) + "</legend>" +
     '<div class="row2">' + f("prAccent1", L("رنگ اصلی", "Primary colour"), prof.accent.a1, ' type="color"') + f("prAccent2", L("رنگ مکمل", "Secondary colour"), prof.accent.a2, ' type="color"') + "</div>" +
     "</fieldset>" +
     "<fieldset><legend>" + escHtml(L("لینک‌های اضافه", "Extra links")) + "</legend>" +
     a("prLinks", L("هر لینک در یک خط: شناسه | برچسب فارسی | برچسب انگلیسی | آدرس | آیکون | رنگ RGB | متن کپی", "One link per line: id | Persian label | English label | URL | icon | RGB colour | handle"), linksToText(prof.links)) +
-    '<p class="adm-note">' + escHtml(L("آیکون‌ها: code، globe، chat، mail، x، discord، linkedin، store، star. رنگ RGB مثل 249,115,22 (اختیاری).", "Icons: code, globe, chat, mail, x, discord, linkedin, store, star. RGB colour like 249,115,22 (optional).")) + "</p>" +
+    '<p class="adm-note">' + escHtml(L("آیکون‌ها: code، globe، chat، mail، x، discord، linkedin، store، star. رنگ RGB مثل 79,191,146 (اختیاری).", "Icons: code, globe, chat, mail, x, discord, linkedin, store, star. RGB colour like 79,191,146 (optional).")) + "</p>" +
     "</fieldset>" +
     "<fieldset><legend>" + escHtml(L("پرسش‌های پرتکرار", "Frequently asked questions")) + "</legend>" +
     a("prFaq", L("هر پرسش دو خط است و بین پرسش‌ها یک خط خالی: خط اول «سؤال فارسی || سؤال انگلیسی» و خط دوم «پاسخ فارسی || پاسخ انگلیسی»", "Each question is two lines with a blank line between questions: line 1 “Persian question || English question”, line 2 “Persian answer || English answer”"), faqToText(prof.faq)) +
@@ -5151,7 +5151,7 @@ async function handleAdminContent(request, env) {
       admInput("adTextFa", L("متن فارسی", "Persian text"), ad.text.fa) +
       admInput("adTextEn", L("متن انگلیسی", "English text"), ad.text.en) +
       admInput("adUrl", L("لینک (https://…)", "Link (https://…)"), ad.url, ' type="url"') +
-      admInput("adColor", L("رنگ RGB (مثلاً 249,115,22)", "RGB colour (e.g. 249,115,22)"), ad.color) +
+      admInput("adColor", L("رنگ RGB (مثلاً 79,191,146)", "RGB colour (e.g. 79,191,146)"), ad.color) +
       '<p class="mt-7"><button type="submit">' + escHtml(L("ذخیرهٔ تبلیغ", "Save ad")) + "</button></p></form></div>";
   } else if (tab === "help") {
     panel += '<div class="adm-box adm-help"><h2>' + escHtml(L("راهنمای پنل", "Panel guide")) + "</h2><ul>" +

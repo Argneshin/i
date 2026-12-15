@@ -2373,7 +2373,7 @@
     bar.className = 'ad-banner';
     bar.href = ad.url || '#';
     if (ad.url) { bar.target = '_blank'; bar.rel = 'noopener'; }
-    bar.style.setProperty('--ad-c', ad.color || '249,115,22');
+    bar.style.setProperty('--ad-c', ad.color || '79,191,146');
     var span = document.createElement('span');
     span.className = 'ad-banner-text';
     span.textContent = text;

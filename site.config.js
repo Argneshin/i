@@ -189,11 +189,11 @@ export default {
     qr: true
   },
 
-  // ── Look (sunset palette: warm orange, soft gold, sky blue, water teal) ──
+  // ── Look ──
   theme: {
     // null = colours follow the visitor's time of day.
-    // For fixed colours: { a1: [249, 115, 22], a2: [255, 140, 66] }  (red, green, blue)
-    accent: { a1: [249, 115, 22], a2: [255, 140, 66] }
+    // For fixed colours: { a1: [79, 191, 146], a2: [165, 230, 200] }  (red, green, blue)
+    accent: { a1: [79, 191, 146], a2: [165, 230, 200] }
   },
   hubCountry: "DE", //     lines on the globe fly to this country (two-letter code)
   hubLabel: "HQ",
