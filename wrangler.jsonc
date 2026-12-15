@@ -12,7 +12,7 @@
   "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.md"], "fallthrough": true }],
   "assets": { "directory": "./public" },
   // No id needed: Cloudflare creates the KV namespace on the first deploy
-  "kv_namespaces": [{ "binding": "STATS_KV","id": "50224d5c094b41cbaefb329100474d63" }],
+  "kv_namespaces": [{ "binding": "STATS_KV","id": "186081d6ee8348f89f9ac781849e9228" }],
   "durable_objects": { "bindings": [{ "name": "LOCK_DO", "class_name": "LockDO" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LockDO"] }],
   "triggers": { "crons": ["* * * * *"] },
