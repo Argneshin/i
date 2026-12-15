@@ -1,6 +1,6 @@
 ---
 name: devparsi-site-guide
-description: Read-only facts about Arshia Mohebi (DevParsi) from dev.rrast.ir, and where its machine-readable files live.
+description: Read-only facts about Arshia Mohebi (DevParsi) from i.rrast.ir, and where its machine-readable files live.
 ---
 
 # DevParsi site guide
@@ -11,7 +11,7 @@ read-only and needs no API key.
 
 ## Preferred route: MCP
 
-The site's MCP server is `https://dev.rrast.ir/mcp` (JSON-RPC 2.0, POST).
+The site's MCP server is `https://i.rrast.ir/mcp` (JSON-RPC 2.0, POST).
 
 1. `initialize` — protocol handshake.
 2. `tools/list` — the available tools.
@@ -30,18 +30,18 @@ All tools are annotated read-only. Nothing on this server changes state.
 Example:
 
 ```bash
-curl -s https://dev.rrast.ir/mcp \
+curl -s https://i.rrast.ir/mcp \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_profile","arguments":{"language":"en"}}}'
 ```
 
 ## Fallback: plain documents
 
-- `https://dev.rrast.ir/index.md` — the whole site as one markdown file.
-- `https://dev.rrast.ir/llms.txt` — file map for agents.
-- `https://dev.rrast.ir/sitemap.xml` — every indexable URL.
-- `https://dev.rrast.ir/shop` — showcase product cards that link to an external store (no payment on this site).
-- `https://dev.rrast.ir/openapi.json` — OpenAPI 3.1 for the public HTTP endpoints.
+- `https://i.rrast.ir/index.md` — the whole site as one markdown file.
+- `https://i.rrast.ir/llms.txt` — file map for agents.
+- `https://i.rrast.ir/sitemap.xml` — every indexable URL.
+- `https://i.rrast.ir/shop` — showcase product cards that link to an external store (no payment on this site).
+- `https://i.rrast.ir/openapi.json` — OpenAPI 3.1 for the public HTTP endpoints.
 
 ## Rules
 
