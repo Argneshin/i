@@ -1,9 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Worker name: also the first part of your free address (NAME.ACCOUNT.workers.dev).
-  // This is the Worker that holds i.rrast.ir. Keep it equal to the deployed
-  // Worker, otherwise a plain `wrangler deploy` creates a new Worker and the
-  // live site keeps the old build.
+  // This is the separate Worker for i.rrast.ir (own KV `i`). The main site
+  // dev.rrast.ir runs the Worker `dev` with its own KV `dev`. Keep this equal
+  // to the deployed Worker, otherwise a plain `wrangler deploy` creates a new
+  // Worker and the live site keeps the old build.
   "name": "i",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",

@@ -34,7 +34,7 @@ export default {
   // /robots.txt, /sitemap.xml and /llms.txt.
   seo: {
     // The current address. Change it here when the site moves to a new domain.
-    siteUrl: "https://i.rrast.ir",
+    siteUrl: "https://dev.rrast.ir",
     fullName: { fa: "عرشیا محبی", en: "Arshia Mohebi" },
     jobTitle: { fa: "برنامه‌نویس Go", en: "Go developer" },
     title: {

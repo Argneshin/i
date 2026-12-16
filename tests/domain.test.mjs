@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { LEGACY_HOSTS, FALLBACK_ORIGIN, legacyRedirectTarget, httpsUpgradeTarget, httpsUpgradeStatus, primaryHost } from "../src/domain.js";
 
-const NEW = "https://i.rrast.ir";
+const NEW = "https://dev.rrast.ir";
 
 test("the old primary host moves to the same path on the new host", () => {
   assert.equal(legacyRedirectTarget(new URL("https://arshia.rrast.ir/"), "GET", NEW), NEW + "/");
@@ -32,8 +32,8 @@ test("method-bearing requests are never redirected", () => {
 
 test("the new host, workers.dev and loopback are served as they are", () => {
   for (const url of [
-    "https://i.rrast.ir/",
-    "https://i.rrast.ir/projects?lang=en",
+    "https://dev.rrast.ir/",
+    "https://dev.rrast.ir/projects?lang=en",
     "https://aslicode.ashivoid.workers.dev/",
     "http://127.0.0.1:3002/",
     "http://localhost:8787/"
@@ -56,27 +56,27 @@ test("the redirect never loops back to the legacy host", () => {
 
 test("an unusable configured origin falls back to the primary domain", () => {
   assert.equal(legacyRedirectTarget(new URL("https://arshia.rrast.ir/a"), "GET", ""), FALLBACK_ORIGIN + "/a");
-  assert.equal(legacyRedirectTarget(new URL("https://arshia.rrast.ir/a"), "GET", "i.rrast.ir"), FALLBACK_ORIGIN + "/a");
+  assert.equal(legacyRedirectTarget(new URL("https://arshia.rrast.ir/a"), "GET", "dev.rrast.ir"), FALLBACK_ORIGIN + "/a");
   assert.equal(FALLBACK_ORIGIN, NEW);
   assert.equal(LEGACY_HOSTS.indexOf("arshia.rrast.ir") !== -1, true);
 });
 
 test("the advertised host follows the configured origin", () => {
-  assert.equal(primaryHost(NEW), "i.rrast.ir");
-  assert.equal(primaryHost(NEW + "/"), "i.rrast.ir");
-  assert.equal(primaryHost(""), "i.rrast.ir");
+  assert.equal(primaryHost(NEW), "dev.rrast.ir");
+  assert.equal(primaryHost(NEW + "/"), "dev.rrast.ir");
+  assert.equal(primaryHost(""), "dev.rrast.ir");
   assert.equal(primaryHost("https://staging.example"), "staging.example");
 });
 
 test("a plaintext request is upgraded to https with its path and query", () => {
-  assert.equal(httpsUpgradeTarget(new URL("http://i.rrast.ir/")), "https://i.rrast.ir/");
-  assert.equal(httpsUpgradeTarget(new URL("http://i.rrast.ir/blog?x=1")), "https://i.rrast.ir/blog?x=1");
+  assert.equal(httpsUpgradeTarget(new URL("http://dev.rrast.ir/")), "https://dev.rrast.ir/");
+  assert.equal(httpsUpgradeTarget(new URL("http://dev.rrast.ir/blog?x=1")), "https://dev.rrast.ir/blog?x=1");
   // the old host is upgraded first and then moved by legacyRedirectTarget
   assert.equal(httpsUpgradeTarget(new URL("http://arshia.rrast.ir/shop")), "https://arshia.rrast.ir/shop");
 });
 
 test("a secure request and a local test host are served as they are", () => {
-  assert.equal(httpsUpgradeTarget(new URL("https://i.rrast.ir/")), "");
+  assert.equal(httpsUpgradeTarget(new URL("https://dev.rrast.ir/")), "");
   for (const host of ["localhost", "127.0.0.1", "0.0.0.0", "[::1]", "app.localhost", "devparsi.local", "x.test"]) {
     assert.equal(httpsUpgradeTarget(new URL("http://" + host + ":8787/healthz")), "", host);
   }

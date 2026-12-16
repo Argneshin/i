@@ -1,6 +1,6 @@
 // One primary address, one permanent redirect.
 //
-// `i.rrast.ir` is the canonical production host. `arshia.rrast.ir` stays
+// `dev.rrast.ir` is the canonical production host. `arshia.rrast.ir` stays
 // attached to the Worker only to move visitors to the matching URL on the new
 // host, so an old link (or a provider callback URL the owner has not updated
 // yet) never lands on a dead end.
@@ -12,7 +12,7 @@
 export const LEGACY_HOSTS = ["arshia.rrast.ir", "www.arshia.rrast.ir"];
 
 // Used only when site.config.js has no usable seo.siteUrl.
-export const FALLBACK_ORIGIN = "https://i.rrast.ir";
+export const FALLBACK_ORIGIN = "https://dev.rrast.ir";
 
 function bareHost(value) {
   return String(value || "").trim().toLowerCase().replace(/\.$/, "");
